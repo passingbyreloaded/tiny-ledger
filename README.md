@@ -16,7 +16,7 @@ The code uses a light domain/app structure:
 - Multicurrency is out of scope; all amounts are treated as one implicit currency.
 - Withdrawals cannot make the account balance negative.
 - Data is stored in memory and is reset when the application restarts.
-- Concurrent writes to the same account are out of scope; the app does not add locking, synchronization, or version checks around the read-validate-update workflow.
+- Concurrent writes to the same account are out of scope; the app does not add locking, synchronization, or version checks around the read-validate-update flow.
 - Idempotency is out of scope; retrying a transaction creation request will record another transaction.
 - Transaction history pagination and filtering are out of scope; the full account history is returned.
 - Authentication, authorization, logging, metrics, and durable persistence are intentionally out of scope.
@@ -71,7 +71,7 @@ Example response:
   "type": "DEPOSIT",
   "amount": 100.00,
   "resultingBalance": 100.00,
-  "occurredAt": "2026-06-23T08:00:00Z"
+  "recordedAt": "2026-06-23T08:00:00Z"
 }
 ```
 
@@ -110,14 +110,14 @@ Example response:
     "type": "DEPOSIT",
     "amount": 100.00,
     "resultingBalance": 100.00,
-    "occurredAt": "2026-06-23T08:00:00Z"
+    "recordedAt": "2026-06-23T08:00:00Z"
   },
   {
     "id": "d44b65fd-3c3a-47f5-a628-99b727534889",
     "type": "WITHDRAWAL",
     "amount": 25.50,
     "resultingBalance": 74.50,
-    "occurredAt": "2026-06-23T08:01:00Z"
+    "recordedAt": "2026-06-23T08:01:00Z"
   }
 ]
 ```

@@ -31,7 +31,7 @@ class AccountTest {
         assertThat(transaction.type()).isEqualTo(DEPOSIT);
         assertThat(transaction.amount()).isEqualTo(depositAmount);
         assertThat(transaction.resultingBalance()).isEqualTo(depositAmount);
-        assertThat(transaction.occurredAt()).isEqualTo(now);
+        assertThat(transaction.recordedAt()).isEqualTo(now);
         assertThat(updatedAccount.balance()).isEqualTo(depositAmount);
         assertThat(updatedAccount.transactions()).containsExactly(transaction);
     }
@@ -54,7 +54,7 @@ class AccountTest {
         assertThat(transaction.type()).isEqualTo(WITHDRAWAL);
         assertThat(transaction.amount()).isEqualTo(withdrawalAmount);
         assertThat(transaction.resultingBalance()).isEqualTo(resultingBalance);
-        assertThat(transaction.occurredAt()).isEqualTo(now);
+        assertThat(transaction.recordedAt()).isEqualTo(now);
         assertThat(updatedAccount.balance()).isEqualTo(resultingBalance);
         assertThat(updatedAccount.transactions())
                 .extracting(Transaction::type)

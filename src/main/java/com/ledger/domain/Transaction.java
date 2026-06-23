@@ -9,27 +9,27 @@ public record Transaction(TransactionId id,
                           TransactionType type,
                           Money amount,
                           Money resultingBalance,
-                          Instant occurredAt) {
+                          Instant recordedAt) {
 
     public Transaction {
         checkRequired(id, "id");
         checkRequired(type, "type");
         checkRequired(amount, "amount");
         checkRequired(resultingBalance, "resultingBalance");
-        checkRequired(occurredAt, "occurredAt");
+        checkRequired(recordedAt, "recordedAt");
     }
 
     public static Transaction transaction(TransactionType type,
                                           Money amount,
                                           Money resultingBalance,
-                                          Instant occurredAt) {
+                                          Instant recordedAt) {
 
         return new Transaction(
                 newTransactionId(),
                 type,
                 amount,
                 resultingBalance,
-                occurredAt
+                recordedAt
         );
     }
 }

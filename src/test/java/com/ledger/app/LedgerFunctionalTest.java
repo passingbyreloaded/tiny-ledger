@@ -161,6 +161,7 @@ class LedgerFunctionalTest {
         assertThat(transaction.get("type").asText()).isEqualTo(type);
         assertThat(transaction.get("amount").decimalValue()).isEqualByComparingTo(new BigDecimal(amount));
         assertThat(transaction.get("resultingBalance").decimalValue()).isEqualByComparingTo(new BigDecimal(resultingBalance));
+        assertThat(transaction.get("recordedAt").asText()).isEqualTo("2026-06-23T08:00:00Z");
     }
 
     private JsonNode json(HttpResponse<String> response) throws IOException {

@@ -44,7 +44,7 @@ class AccountServiceTest {
         assertThat(transaction.type()).isEqualTo(DEPOSIT);
         assertThat(transaction.amount()).isEqualTo(amount);
         assertThat(transaction.resultingBalance()).isEqualTo(amount);
-        assertThat(transaction.occurredAt()).isEqualTo(clock.instant());
+        assertThat(transaction.recordedAt()).isEqualTo(clock.instant());
         assertThat(accountService.currentBalance(account.id())).isEqualTo(amount.amount());
     }
 

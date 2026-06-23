@@ -11,7 +11,7 @@ public record TransactionResponse(UUID id,
                                   TransactionType type,
                                   BigDecimal amount,
                                   BigDecimal resultingBalance,
-                                  Instant occurredAt) {
+                                  Instant recordedAt) {
 
     public static TransactionResponse transactionResponse(Transaction transaction) {
         return new TransactionResponse(
@@ -19,7 +19,7 @@ public record TransactionResponse(UUID id,
                 transaction.type(),
                 transaction.amount().amount(),
                 transaction.resultingBalance().amount(),
-                transaction.occurredAt()
+                transaction.recordedAt()
         );
     }
 }
