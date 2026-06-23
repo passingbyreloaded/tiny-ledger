@@ -11,14 +11,14 @@ The code uses a light domain/app structure:
 
 ## Assumptions
 
-- New accounts start with a zero balance.
+- New accounts start with a zero balance. Account lifecycle is out of scope.
 - Amounts are decimal values with no more than two fractional digits.
 - Multicurrency is out of scope; all amounts are treated as one implicit currency.
 - Withdrawals cannot make the account balance negative.
 - Data is stored in memory and is reset when the application restarts.
 - Concurrent writes to the same account are out of scope; the app does not add locking, synchronization, or version checks around the read-validate-update flow.
 - Idempotency is out of scope; retrying a transaction creation request will record another transaction.
-- Transaction history pagination and filtering are out of scope; the full account history is returned.
+- Transaction history pagination and filtering are out of scope; the full account history is returned in natural recorded order, oldest first.
 - Authentication, authorization, logging, metrics, and durable persistence are intentionally out of scope.
 
 ## Requirements
