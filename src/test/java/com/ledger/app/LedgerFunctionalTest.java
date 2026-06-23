@@ -49,8 +49,8 @@ class LedgerFunctionalTest {
         //then
         var account = json(response);
         assertThat(response.statusCode()).isEqualTo(201);
-        assertThat(account.get("id").get("id").asText()).isNotBlank();
-        assertThat(account.get("balance").get("amount").decimalValue()).isEqualByComparingTo(new BigDecimal("0.00"));
+        assertThat(account.get("id").asText()).isNotBlank();
+        assertThat(account.get("balance").decimalValue()).isEqualByComparingTo(new BigDecimal("0.00"));
         assertThat(account.get("transactions")).isEmpty();
     }
 
@@ -157,10 +157,10 @@ class LedgerFunctionalTest {
     }
 
     private void assertTransaction(JsonNode transaction, String type, String amount, String resultingBalance) {
-        assertThat(transaction.get("id").get("id").asText()).isNotBlank();
+        assertThat(transaction.get("id").asText()).isNotBlank();
         assertThat(transaction.get("type").asText()).isEqualTo(type);
-        assertThat(transaction.get("amount").get("amount").decimalValue()).isEqualByComparingTo(new BigDecimal(amount));
-        assertThat(transaction.get("resultingBalance").get("amount").decimalValue()).isEqualByComparingTo(new BigDecimal(resultingBalance));
+        assertThat(transaction.get("amount").decimalValue()).isEqualByComparingTo(new BigDecimal(amount));
+        assertThat(transaction.get("resultingBalance").decimalValue()).isEqualByComparingTo(new BigDecimal(resultingBalance));
     }
 
     private JsonNode json(HttpResponse<String> response) throws IOException {
@@ -168,7 +168,7 @@ class LedgerFunctionalTest {
     }
 
     private String accountId(HttpResponse<String> response) throws IOException {
-        return json(response).get("id").get("id").asText();
+        return json(response).get("id").asText();
     }
 
     private URI uri(String path) {

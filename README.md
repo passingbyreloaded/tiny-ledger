@@ -11,7 +11,6 @@ The code uses a light domain/app structure:
 
 ## Assumptions
 
-- Balances and transaction history are requested for a specific account.
 - New accounts start with a zero balance.
 - Amounts are decimal values with no more than two fractional digits.
 - Multicurrency is out of scope; all amounts are treated as one implicit currency.
@@ -48,12 +47,8 @@ Example response:
 
 ```json
 {
-  "id": {
-    "id": "8a4d9472-ff90-4b70-b665-49a02f2e7c86"
-  },
-  "balance": {
-    "amount": 0.00
-  },
+  "id": "8a4d9472-ff90-4b70-b665-49a02f2e7c86",
+  "balance": 0.00,
   "transactions": []
 }
 ```
@@ -70,16 +65,10 @@ Example response:
 
 ```json
 {
-  "id": {
-    "id": "3d318f90-cf00-435c-9b6e-b7dd364e9231"
-  },
+  "id": "3d318f90-cf00-435c-9b6e-b7dd364e9231",
   "type": "DEPOSIT",
-  "amount": {
-    "amount": 100.00
-  },
-  "resultingBalance": {
-    "amount": 100.00
-  },
+  "amount": 100.00,
+  "resultingBalance": 100.00,
   "occurredAt": "2026-06-23T08:00:00Z"
 }
 ```
@@ -115,29 +104,17 @@ Example response:
 ```json
 [
   {
-    "id": {
-      "id": "3d318f90-cf00-435c-9b6e-b7dd364e9231"
-    },
+    "id": "3d318f90-cf00-435c-9b6e-b7dd364e9231",
     "type": "DEPOSIT",
-    "amount": {
-      "amount": 100.00
-    },
-    "resultingBalance": {
-      "amount": 100.00
-    },
+    "amount": 100.00,
+    "resultingBalance": 100.00,
     "occurredAt": "2026-06-23T08:00:00Z"
   },
   {
-    "id": {
-      "id": "d44b65fd-3c3a-47f5-a628-99b727534889"
-    },
+    "id": "d44b65fd-3c3a-47f5-a628-99b727534889",
     "type": "WITHDRAWAL",
-    "amount": {
-      "amount": 25.50
-    },
-    "resultingBalance": {
-      "amount": 74.50
-    },
+    "amount": 25.50,
+    "resultingBalance": 74.50,
     "occurredAt": "2026-06-23T08:01:00Z"
   }
 ]

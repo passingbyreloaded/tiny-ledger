@@ -6,9 +6,11 @@ import spark.Route;
 
 import java.util.UUID;
 
+import static com.ledger.app.AccountResponse.accountResponse;
 import static com.ledger.app.JsonHelper.fromJson;
 import static com.ledger.app.ResourceHelper.created;
 import static com.ledger.app.ResourceHelper.ok;
+import static com.ledger.app.TransactionResponse.transactionResponse;
 import static spark.Spark.*;
 
 public class AccountResource {
@@ -34,7 +36,7 @@ public class AccountResource {
     private Route createAccount() {
         return (request, response) -> {
             final var account = accountService.openAccount();
-            return created(response, account);
+            return created(response, accountResponse(account));
         };
     }
 
@@ -43,7 +45,7 @@ public class AccountResource {
             final var transactionRequest = fromJson(request.body(), TransactionRequest.class);
             final var transaction = accountService.createTransaction(accountId(request),
                     transactionRequest.type(), transactionRequest.amount());
-            return created(response, transaction);
+            return created(response, transactionResponse(transaction));
         };
     }
 
@@ -57,7 +59,9 @@ public class AccountResource {
     private Route transactionHistory() {
         return (request, response) -> {
             final var transactions = accountService.transactionHistory(accountId(request));
-            return ok(response, transactions);
+            return ok(response, transactions.stream()
+                    .map(TransactionResponse::transactionResponse)
+                    .toList());
         };
     }
 
