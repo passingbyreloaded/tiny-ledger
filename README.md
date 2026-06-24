@@ -4,7 +4,7 @@ A small Java Spark API for recording deposits and withdrawals, checking an accou
 
 This implementation supports multiple independent accounts, but only deposits and withdrawals against a single account at a time. Inter-account transfers and full double-entry accounting are out of scope.
 
-The code uses a light domain/app structure:
+The code uses a light domain/application structure:
 
 - `domain`: domain models, microtypes.
 - `app`: use cases, HTTP resources, infra helper classes, and in-memory persistence.
